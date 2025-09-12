@@ -1,5 +1,5 @@
 <script setup>
-import { RouterLink } from 'vue-router';
+
 
 
 
@@ -9,7 +9,7 @@ import { RouterLink } from 'vue-router';
 <template>
 
 
-<nav class="relative bg-yellow-600 w-7xl m-auto m-5">
+<nav class=" bg-yellow-500 w-8xl m-auto m-50 sticky top-5 p-10  rounded-4xl  color">
 <div>
       <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
     <div class="relative flex h-16 items-center justify-between">
@@ -30,11 +30,11 @@ import { RouterLink } from 'vue-router';
        
         <div class="hidden sm:ml-6 sm:block">
           <div class="flex space-x-4">
-            <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
-            <div  aria-current="page" class="rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white cursor-pointer">ProductsApp</div>
-            <RouterLink to="/produits"  class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Produits</RouterLink>
-            <RouterLink class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Projects</RouterLink>
-            <RouterLink class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Calendar</RouterLink>
+
+            <div  aria-current="page" class="rounded-md bg-gray-900 px-3 py-2 text-sm font-bold text-white cursor-pointer">ProductsApp</div>
+            <RouterLink to="/produits"  class="rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-white/5 hover:text-white">Produits</RouterLink>
+            <RouterLink to="/" class="rounded-md px-3 py-2 text-sm font-bold text-white hover:bg-white/5 hover:text-white">Projects</RouterLink>
+            <RouterLink to ="/"class="rounded-md px-3 py-2 text-sm font-bold text-white hover:bg-white/5 hover:text-white">Calendar</RouterLink>
           </div>
 </div>
         </div>
@@ -56,6 +56,8 @@ import { RouterLink } from 'vue-router';
 
 
 <style scoped>
-
+.color{
+    background-color: rgba(24, 21, 21, 0.664);
+}
 
 </style>

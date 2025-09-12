@@ -1,62 +1,61 @@
 <script setup>
-import { ref,defineProps,computed } from 'vue';
- const InputValue = ref('')
+import { ref,defineProps, computed } from 'vue';
+import { useRoute } from 'vue-router';
+const route = useRoute()
 const props = defineProps({
     tab : Array
 })
 
-
-const categories = computed(()=>{
-    return[...new Set((props.tab).map(el => el.category))]
+const componentsFilter = computed(() =>{
+    if(!route.params.cat || route.params.cat === "all") {
+         return props.tab 
+    }     
+  
+     return props.tab.filter((produit) =>produit.category  === route.params.cat)
+   
 })
+
+console.log(componentsFilter);
+
+
 </script>
 
 
 <template>
 
  <!-- Récuperation des catégories -->
-<div class="flex gap-100">
-    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800 w-xs h-46  mt-40 ml-15">
-      
-    <div @click="CategorieValue" class="cursor-pointer focus:underline" v-for="cat in categories" :key="cat">
-        <input type="radio" name="categories" id="categories" value="ok" v-model="InputValue">
+<div class="flex gap-150  container">
 
-        {{ cat }}
-   
-</div>
-      
-    </div>
-   
-        <div  class="flex">
+        <div  class="flex m-auto">
         
            
-        <section class="bg-gray-50 py-8 antialiased dark:bg-gray-900 md:py-12">
+        <section>
    
-    <div class="mb-4 grid gap-4 sm:grid-cols-2 md:mb-8 lg:grid-cols-3 xl:grid-cols-3">
+    <div class=" grid gap-4 sm:grid-cols-2 md:mb-8 lg:grid-cols-3 xl:grid-cols-3 ">
 
         <!-- Récuperation des produits -->
-      <div v-for="produits in tab" :key="produits.id"  class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800 w-xs ">
+     
+      <div v-for="produits in componentsFilter" :key="produits.id"  class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800 w-xs ">
+        <RouterLink :to="{name:'addviews', params:{id :produits.id}}">
         <div class="bg-yellow-500 w-30 uppercase text-center text-white rounded-lg border border-gray-200 p-2">{{ produits.category }}</div>
         <div  class="h-56 w-full ">
           
             <img class="mx-auto h-full dark:hidden" :src="produits.images[0]" alt="" />
         </div>
+         <p  class="text-lg font-bold leading-tight text-gray-900 hover:underline dark:text-white text-center">{{produits.title }}</p>
         <div class="pt-6">
           <div class="mb-4 flex items-center justify-between gap-4">
             <span class="me-2 rounded bg-primary-100 px-2.5 py-0.5 text-xs font-medium text-primary-800 dark:bg-primary-900 dark:text-primary-300"> Up to 35% off </span>
 
             <div class="flex items-center justify-end gap-1">
               <button type="button" data-tooltip-target="tooltip-quick-look" class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                <span class="sr-only"> Quick look </span>
+                <!-- <p>{{ produits.title }}</p> -->
                 <svg class="h-5 w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" stroke-width="2" d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z" />
                   <path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                 </svg>
               </button>
-              <div id="tooltip-quick-look" role="tooltip" class="tooltip invisible absolute z-10 inline-block rounded-lg bg-gray-900 px-3 py-2 text-sm font-medium text-white opacity-0 shadow-sm transition-opacity duration-300 dark:bg-gray-700" data-popper-placement="top">
-                Quick look
-                <div class="tooltip-arrow" data-popper-arrow=""></div>
-              </div>
+         
 
               <button type="button" data-tooltip-target="tooltip-add-to-favorites" class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
                 <span class="sr-only"> Add to Favorites </span>
@@ -71,32 +70,18 @@ const categories = computed(()=>{
             </div>
           </div>
 
-          <p  class="text-lg font-semibold leading-tight text-gray-900 hover:underline dark:text-white">{{ }}</p>
+         
 
           <div class="mt-2 flex items-center gap-2">
             <div class="flex items-center">
-              <svg class="h-4 w-4 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+              <svg v-for="value in Math.floor(produits.rating)" class="h-4 w-4 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M13.8 4.2a2 2 0 0 0-3.6 0L8.4 8.4l-4.6.3a2 2 0 0 0-1.1 3.5l3.5 3-1 4.4c-.5 1.7 1.4 3 2.9 2.1l3.9-2.3 3.9 2.3c1.5 1 3.4-.4 3-2.1l-1-4.4 3.4-3a2 2 0 0 0-1.1-3.5l-4.6-.3-1.8-4.2Z" />
               </svg>
 
-              <svg class="h-4 w-4 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M13.8 4.2a2 2 0 0 0-3.6 0L8.4 8.4l-4.6.3a2 2 0 0 0-1.1 3.5l3.5 3-1 4.4c-.5 1.7 1.4 3 2.9 2.1l3.9-2.3 3.9 2.3c1.5 1 3.4-.4 3-2.1l-1-4.4 3.4-3a2 2 0 0 0-1.1-3.5l-4.6-.3-1.8-4.2Z" />
-              </svg>
 
-              <svg class="h-4 w-4 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M13.8 4.2a2 2 0 0 0-3.6 0L8.4 8.4l-4.6.3a2 2 0 0 0-1.1 3.5l3.5 3-1 4.4c-.5 1.7 1.4 3 2.9 2.1l3.9-2.3 3.9 2.3c1.5 1 3.4-.4 3-2.1l-1-4.4 3.4-3a2 2 0 0 0-1.1-3.5l-4.6-.3-1.8-4.2Z" />
-              </svg>
-
-              <svg class="h-4 w-4 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M13.8 4.2a2 2 0 0 0-3.6 0L8.4 8.4l-4.6.3a2 2 0 0 0-1.1 3.5l3.5 3-1 4.4c-.5 1.7 1.4 3 2.9 2.1l3.9-2.3 3.9 2.3c1.5 1 3.4-.4 3-2.1l-1-4.4 3.4-3a2 2 0 0 0-1.1-3.5l-4.6-.3-1.8-4.2Z" />
-              </svg>
-
-              <svg class="h-4 w-4 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M13.8 4.2a2 2 0 0 0-3.6 0L8.4 8.4l-4.6.3a2 2 0 0 0-1.1 3.5l3.5 3-1 4.4c-.5 1.7 1.4 3 2.9 2.1l3.9-2.3 3.9 2.3c1.5 1 3.4-.4 3-2.1l-1-4.4 3.4-3a2 2 0 0 0-1.1-3.5l-4.6-.3-1.8-4.2Z" />
-              </svg>
             </div>
 
-            <p class="text-sm font-medium text-gray-900 dark:text-white">5.0</p>
+            <p  class="text-sm font-medium text-gray-900 dark:text-white">{{ produits.rating }}</p>
             <p class="text-sm font-medium text-gray-500 dark:text-gray-400">(455)</p>
           </div>
 
@@ -127,7 +112,9 @@ const categories = computed(()=>{
             </button>
           </div>
         </div>
-      </div>
+      
+    </RouterLink>
+    </div>
 
     </div>
        </section>
@@ -140,6 +127,9 @@ const categories = computed(()=>{
 
 
 <style scoped>
-
+.container{
+margin-top: -60vh;
+  margin-left: 40vh;
+}
 
 </style>

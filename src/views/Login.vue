@@ -78,7 +78,7 @@
           </div>
           <!-- End Checkbox -->
 
-          <RouterLink  to="/payement" class="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-gray-500 text-white hover:bg-gray-400 focus:outline-hidden focus:bg-yellow-700 disabled:opacity-50 disabled:pointer-events-none">Sign in</RouterLink>
+          <RouterLink to="/produits"  class="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-gray-500 text-white hover:bg-gray-400 focus:outline-hidden focus:bg-yellow-700 disabled:opacity-50 disabled:pointer-events-none">Sign in</RouterLink>
         </div>
       </form>
       <!-- End Form -->
