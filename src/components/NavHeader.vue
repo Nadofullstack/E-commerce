@@ -7,8 +7,6 @@
 
 
 <template>
-
-
 <nav class=" bg-yellow-500 w-8xl m-auto m-50 sticky top-5 p-10  rounded-4xl  color">
 <div>
       <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">

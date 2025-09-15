@@ -1,6 +1,74 @@
 <script setup>
 
+import { ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+// import menuData from '@/data.json'
+import Swal from 'sweetalert2'
+let registreEmail = ref('')
+let registrePassword = ref('')
+let registreConfirm = ref('')
+const route = useRouter()
+let id
+let inscription = ref([])
+let data = ref([
+  // {
+  //   id: 1,
+  //   email: 'user1@example.com',
+  //   password: 'user123',
+  // },
+  // {
+  //   id: 2,
+  //   email: 'user2@example.com',
+  //   password: 'user456',
+  // },
+  // {
+  //   id: 3,
+  //   email: 'user3@example.com',
+  //   password: 'user789',
+  // },
+])
+const message = ref('')
 
+inscription = localStorage.getItem('data') ? JSON.parse(localStorage.getItem('data')) : data.value
+
+watch([registrePassword, registreConfirm], () => {
+  message.value =
+    registrePassword.value &&
+    registreConfirm.value &&
+    registrePassword.value !== registreConfirm.value
+      ? 'Password does not match the password'
+      : ''
+
+      console.log(message.value);
+})
+
+
+function userInfo(email) {
+  return inscription.find((el) => el.email === email)
+}
+
+function submitRegistre() {
+  let info = {
+    id: data.length + 1,
+    email: registreEmail.value,
+    password: registrePassword.value,
+    confirm: registreConfirm.value,
+  }
+  //Enregistrer les inscription dans le localStorage
+  let users = JSON.parse(localStorage.getItem('data')) || []
+
+  if ( userInfo(registreEmail.value)) {
+    Swal.fire('Erreur', 'Utilisateur existe déjà !', 'error')
+    return
+  }
+  inscription.push(info)
+  localStorage.setItem('data', JSON.stringify(inscription))
+
+  Swal.fire('Succès', 'Inscription réussie !', 'success')
+  registreEmail.value = ''
+  registrePassword.value = ''
+  registreConfirm.value = ''
+}
 </script>
 
 
@@ -75,7 +143,7 @@
                 </svg>
               </div>
             </div>
-            <p class="hidden text-xs text-red-600 mt-2" id="confirm-password-error">Password does not match the password</p>
+            <input v-model="message" class="text-xs text-red-600 mt-2 border-none w-100" id="confirm-password-error">
           </div>
           <!-- End Form Group -->
 

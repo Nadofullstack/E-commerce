@@ -1,6 +1,49 @@
 <script setup>
+import { ref } from 'vue';
+import menuData from '@/data.json'
+let loginemail = ref('')
+let loginPassword = ref('')
+console.log(menuData);
+
+let data = ref([])
+console.log(data);
+
+import {  useRouter } from 'vue-router';
+import Swal from 'sweetalert2';
 
 
+const route = useRouter()
+
+function submitForm(){
+    //Récupérer les utilisateurs depuis le JSON
+    const data = menuData.users
+
+    let users = JSON.parse(localStorage.getItem('users')) || []
+  //Chercher l'utilisateurs correspondant
+ 
+    let info = {
+      id : data.length+1,
+      email: loginemail.value,
+      password:loginPassword.value
+    }
+   
+
+    const user =data.find((el) =>el.email === email.value && el.password === password.value)
+    if (user) {
+        Swal.fire('Bienvenue',`Connexion réussi pour ${user.email}`,'success')
+ // Optionnel : stocker un token pour simuler une session
+        localStorage.setItem('token',true)
+
+        //Réinitialiser les champs
+        loginemail.value ='';
+        loginPassword.value='';
+
+         route.push(data)
+    }else{
+        Swal.fire("Erreur",'Email ou mot de passe incorrect!','error')
+    }
+      console.log(user);
+}
 </script>
 
 
